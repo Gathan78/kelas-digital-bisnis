@@ -1,0 +1,301 @@
+/* =========================================================
+   style.css – Kelas Digital Bisnis (Kelompok 5)
+   Palet: hijau tua #0e4d4f (utama), kuning #f2b134 (aksen),
+   tinta #14212b (teks), latar #ffffff dan #eef5f3.
+   Huruf: Plus Jakarta Sans.
+   ========================================================= */
+
+/* 1. Variabel warna supaya mudah diganti di satu tempat */
+:root {
+  --utama: #0e4d4f;
+  --utama-gelap: #093537;
+  --aksen: #f2b134;
+  --tinta: #14212b;
+  --latar-lembut: #eef5f3;
+  --garis: #d7e3e0;
+}
+
+/* 2. Dasar halaman */
+body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: var(--tinta);
+  background-color: #ffffff;
+  line-height: 1.6;
+}
+
+/* 3. Judul */
+h1, h2, h3 {
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+/* 4. Navbar */
+.navbar-kdb {
+  background-color: var(--utama);
+}
+
+/* 5. Logo di navbar */
+.navbar-kdb .navbar-brand {
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* 6. Link navbar */
+.navbar-kdb .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+}
+
+/* 7. Link halaman yang sedang dibuka */
+.navbar-kdb .nav-link.active,
+.navbar-kdb .nav-link:hover {
+  color: var(--aksen);
+}
+
+/* 8. Bagian judul tiap halaman */
+.judul-halaman {
+  background-color: var(--utama);
+  color: #ffffff;
+  padding: 48px 0 40px;
+}
+
+/* 9. Paragraf di bawah judul halaman */
+.judul-halaman p {
+  max-width: 60ch;
+  opacity: 0.9;
+  margin-bottom: 0;
+}
+
+/* 10. Jarak antarbagian */
+.bagian {
+  padding: 56px 0;
+}
+
+/* 11. Bagian berlatar lembut */
+.bagian-lembut {
+  background-color: var(--latar-lembut);
+}
+
+/* 12. Carousel di beranda */
+.carousel-kdb .carousel-item img {
+  height: 420px;
+  object-fit: cover;
+}
+
+/* 13. Teks carousel */
+.carousel-kdb .carousel-caption {
+  background-color: rgba(9, 53, 55, 0.82);
+  border-radius: 12px;
+  padding: 16px 20px;
+  left: 8%;
+  right: 52%;
+  bottom: 48px;
+}
+
+/* 14. Kartu kelas */
+.kartu-kelas {
+  border: 1px solid var(--garis);
+  border-radius: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 15. Efek saat kartu disentuh kursor */
+.kartu-kelas:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(14, 77, 79, 0.15);
+}
+
+/* 16. Harga di kartu */
+.harga {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--utama);
+  white-space: nowrap;
+  margin-bottom: 8px;
+}
+
+/* 17. Keterangan level */
+.label-level {
+  color: #4a5a63;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+/* 18. Daftar info di kartu kelas */
+.info-kelas {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+  font-size: 0.92rem;
+}
+
+/* 19. Tombol filter */
+.tombol-filter {
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 8px 20px;
+  font-weight: 600;
+}
+
+/* 20. Tombol utama warna tema */
+.btn-kdb {
+  background-color: var(--utama);
+  border-color: var(--utama);
+  color: #ffffff;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+/* 21. Tombol utama saat disentuh */
+.btn-kdb:hover,
+.btn-kdb:focus {
+  background-color: var(--utama-gelap);
+  border-color: var(--utama-gelap);
+  color: #ffffff;
+}
+
+/* 22. Kartu mentor */
+.kartu-mentor {
+  border: 1px solid var(--garis);
+  border-radius: 16px;
+  text-align: center;
+}
+
+/* 23. Lingkaran inisial mentor */
+.avatar {
+  width: 72px;
+  height: 72px;
+  margin: 8px auto 0;
+  border-radius: 50%;
+  background-color: var(--aksen);
+  color: var(--tinta);
+  font-size: 1.8rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 24. FAQ memakai details dan summary */
+.faq details {
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  background-color: #ffffff;
+}
+
+/* 25. Judul pertanyaan FAQ */
+.faq summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 26. Tabel jadwal */
+.tabel-jadwal th {
+  background-color: var(--utama);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* Angka di tabel tidak terpotong ke baris baru */
+.tabel-jadwal .text-end {
+  white-space: nowrap;
+}
+
+/* Keterangan tabel tampil di atas tabel */
+.tabel-jadwal caption {
+  caption-side: top;
+}
+
+/* 27. Baris total di tabel jadwal */
+.tabel-jadwal tfoot td,
+.tabel-jadwal tfoot th {
+  font-weight: 800;
+  background-color: var(--latar-lembut);
+  color: var(--tinta);
+}
+
+/* 28. Kotak ringkasan biaya di halaman pendaftaran */
+.kotak-biaya {
+  background-color: var(--utama);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 28px;
+  position: sticky;
+  top: 24px;
+}
+
+/* 29. Angka total yang besar */
+.total-besar {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--aksen);
+  white-space: nowrap;
+}
+
+/* 30. Rincian biaya: label kiri, angka kanan */
+.rincian-biaya {
+  list-style: none;
+  padding-left: 0;
+  margin: 16px 0 0;
+}
+
+.rincian-biaya li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* 31. Pesan kesalahan di dekat kolom */
+.pesan-salah {
+  color: #c0392b;
+  font-size: 0.85rem;
+  display: block;
+  min-height: 1.2em;
+}
+
+/* 32. Ukuran isian form agar nyaman di HP */
+.form-control,
+.form-select {
+  min-height: 44px;
+  font-size: 16px;
+}
+
+/* 33. Footer */
+.footer-kdb {
+  background-color: var(--tinta);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 32px 0;
+  font-size: 0.9rem;
+}
+
+/* 34. Penyesuaian layar HP (lebar 375 px) */
+@media (max-width: 576px) {
+  .carousel-kdb .carousel-item img {
+    height: 280px;
+  }
+  .carousel-kdb .carousel-caption {
+    right: 8%;
+    bottom: 24px;
+    padding: 10px 12px;
+  }
+  .carousel-kdb .carousel-caption p {
+    display: none;
+  }
+  .total-besar {
+    font-size: 2rem;
+  }
+  .kotak-biaya {
+    position: static;
+  }
+  .tabel-jadwal {
+    font-size: 0.85rem;
+  }
+  .tabel-jadwal th,
+  .tabel-jadwal td {
+    padding: 8px 6px;
+  }
+}
