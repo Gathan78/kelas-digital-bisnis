@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pendaftaran | Kelas Digital Bisnis</title>
+  <meta name="description" content="Kelas Digital Bisnis: pelatihan online pemasaran digital, desain konten, dan website untuk UMKM dan pelajar.">
+  <!-- CSS Bootstrap 5 dari CDN (dipasang paling atas supaya bisa ditimpa style.css) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Huruf Plus Jakarta Sans dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap">
+  <!-- CSS buatan kelompok sendiri (warna, ukuran, tampilan HP) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- ================= NAVBAR (sama di kelima halaman) ================= -->
+  <!-- navbar-expand-lg: menu tampil berjajar di layar besar, jadi tombol ☰ di HP -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-kdb" aria-label="Navigasi utama">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">Kelas Digital Bisnis</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-utama" aria-controls="menu-utama" aria-expanded="false" aria-label="Buka menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- Daftar menu. Halaman yang sedang dibuka diberi class active -->
+        <div class="collapse navbar-collapse" id="menu-utama">
+          <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="kelas.html">Daftar Kelas</a></li>
+          <li class="nav-item"><a class="nav-link" href="jadwal.html">Jadwal</a></li>
+          <li class="nav-item"><a class="nav-link" href="mentor.html">Mentor &amp; FAQ</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="daftar.html">Pendaftaran</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= JUDUL HALAMAN ================= -->
+  <section class="judul-halaman">
+    <div class="container">
+      <h1>Pendaftaran</h1>
+      <p>Pilih kelas, jumlah peserta, dan gelombang. Biaya langsung dihitung, lalu isi data diri untuk mendaftar.</p>
+    </div>
+  </section>
+
+  <main class="bagian">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <!-- ===== F4 + F5: FORM PENDAFTARAN ===== -->
+          <!-- novalidate: validasi bawaan browser dimatikan, karena validasi dibuat sendiri di script.js -->
+          <form id="form-daftar" novalidate>
+            <h2 class="h4 mb-3">Pilihan kelas</h2>
+            <div class="mb-3">
+              <label for="kelas" class="form-label">Kelas</label>
+              <select id="kelas" class="form-select"></select>
+              <small id="salah-kelas" class="pesan-salah"></small>
+            </div>
+            <div class="row">
+              <div class="col-sm-6 mb-3">
+                <label for="peserta" class="form-label">Jumlah peserta</label>
+                <input id="peserta" type="number" class="form-control" min="1" value="1">
+                <small id="info-sisa" class="form-text d-block"></small>
+                <small id="salah-peserta" class="pesan-salah"></small>
+              </div>
+              <div class="col-sm-6 mb-3">
+                <label for="gelombang" class="form-label">Gelombang</label>
+                <select id="gelombang" class="form-select"></select>
+              </div>
+            </div>
+
+            <!-- Setiap kolom punya <small id="salah-..."> untuk pesan kesalahan -->
+            <h2 class="h4 mt-2 mb-3">Data pendaftar</h2>
+            <div class="mb-3">
+              <label for="nama" class="form-label">Nama lengkap</label>
+              <input id="nama" type="text" class="form-control" autocomplete="name">
+              <small id="salah-nama" class="pesan-salah"></small>
+            </div>
+            <div class="row">
+              <div class="col-sm-6 mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input id="email" type="email" class="form-control" autocomplete="email">
+                <small id="salah-email" class="pesan-salah"></small>
+              </div>
+              <div class="col-sm-6 mb-3">
+                <label for="telepon" class="form-label">Nomor HP</label>
+                <input id="telepon" type="tel" class="form-control" placeholder="08xxxxxxxxxx" autocomplete="tel">
+                <small id="salah-telepon" class="pesan-salah"></small>
+              </div>
+            </div>
+
+            <fieldset class="mb-3">
+              <legend class="form-label fs-6">Metode pembayaran</legend>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="metode" id="metode-transfer" value="Transfer bank">
+                <label class="form-check-label" for="metode-transfer">Transfer bank</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="metode" id="metode-ewallet" value="E-wallet">
+                <label class="form-check-label" for="metode-ewallet">E-wallet</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="metode" id="metode-qris" value="QRIS">
+                <label class="form-check-label" for="metode-qris">QRIS</label>
+              </div>
+              <small id="salah-metode" class="pesan-salah"></small>
+            </fieldset>
+
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="setuju">
+              <label class="form-check-label" for="setuju">Saya setuju dengan ketentuan pendaftaran dan data yang saya isi sudah benar.</label>
+              <small id="salah-setuju" class="pesan-salah"></small>
+            </div>
+
+            <button type="submit" class="btn btn-kdb px-4 me-2">Daftar</button>
+            <button type="button" id="tombol-reset" class="btn btn-outline-secondary px-4">Reset</button>
+          </form>
+        </div>
+
+        <!-- ===== F4: KOTAK TOTAL BIAYA ===== -->
+        <!-- order-first: di HP kotak ini tampil di atas form; order-lg-last: di laptop pindah ke kanan -->
+        <div class="col-lg-5 order-first order-lg-last">
+          <aside class="kotak-biaya" aria-live="polite">
+            <h2 class="h5 mb-1">Total biaya</h2>
+            <p class="total-besar mb-0" id="hasil-total">Rp 0</p>
+            <ul class="rincian-biaya" id="hasil-rincian"></ul>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== F5: MODAL RINGKASAN, dimunculkan prosesPendaftaran() kalau semua isian benar ===== -->
+    <div class="modal fade" id="modal-ringkasan" tabindex="-1" aria-labelledby="judul-modal">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="judul-modal">Ringkasan pendaftaran</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <table class="table mb-0">
+              <tbody>
+                <tr><th scope="row">Nama</th><td id="ringkas-nama"></td></tr>
+                <tr><th scope="row">Kontak</th><td id="ringkas-kontak"></td></tr>
+                <tr><th scope="row">Kelas</th><td id="ringkas-kelas"></td></tr>
+                <tr><th scope="row">Peserta</th><td id="ringkas-peserta"></td></tr>
+                <tr><th scope="row">Gelombang</th><td id="ringkas-gelombang"></td></tr>
+                <tr><th scope="row">Diskon total</th><td id="ringkas-diskon"></td></tr>
+                <tr><th scope="row">Pembayaran</th><td id="ringkas-metode"></td></tr>
+                <tr><th scope="row">Total bayar</th><td id="ringkas-total" class="fw-bold"></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-kdb" data-bs-dismiss="modal">Selesai</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER: identitas kelompok (wajib) ================= -->
+  <footer class="footer-kdb">
+    <div class="container">
+      <p class="mb-1"><strong>Kelas Digital Bisnis</strong> · Pelatihan online untuk UMKM dan pelajar</p>
+      <p class="mb-0">Dibuat oleh Kelompok 5 · PWD109 Pemrograman Web Dasar · Bisnis Digital, Politeknik Manufaktur Negeri Bangka Belitung · 2026</p>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPT ================= -->
+  <!-- Urutan penting: 1) Bootstrap (navbar HP, carousel, modal), 2) data.js (array data), 3) script.js (function yang memakai data) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/JavaScript/data.js"></script>
+  <script src="assets/JavaScript/Script.js"></script>
+  
+</body>
+</html>

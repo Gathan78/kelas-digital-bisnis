@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mentor &amp; FAQ | Kelas Digital Bisnis</title>
+  <meta name="description" content="Kelas Digital Bisnis: pelatihan online pemasaran digital, desain konten, dan website untuk UMKM dan pelajar.">
+  <!-- CSS Bootstrap 5 dari CDN (dipasang paling atas supaya bisa ditimpa style.css) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Huruf Plus Jakarta Sans dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap">
+  <!-- CSS buatan kelompok sendiri (warna, ukuran, tampilan HP) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- ================= NAVBAR (sama di kelima halaman) ================= -->
+  <!-- navbar-expand-lg: menu tampil berjajar di layar besar, jadi tombol ☰ di HP -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-kdb" aria-label="Navigasi utama">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">Kelas Digital Bisnis</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-utama" aria-controls="menu-utama" aria-expanded="false" aria-label="Buka menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- Daftar menu. Halaman yang sedang dibuka diberi class active -->
+        <div class="collapse navbar-collapse" id="menu-utama">
+          <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="kelas.html">Daftar Kelas</a></li>
+          <li class="nav-item"><a class="nav-link" href="jadwal.html">Jadwal</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="mentor.html">Mentor &amp; FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="daftar.html">Pendaftaran</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= JUDUL HALAMAN ================= -->
+  <section class="judul-halaman">
+    <div class="container">
+      <h1>Mentor dan FAQ</h1>
+      <p>Kenalan dengan mentor kami dan temukan jawaban pertanyaan yang sering diajukan.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="bagian">
+      <div class="container">
+        <!-- ===== F6: KARTU MENTOR, diisi oleh renderMentor() ===== -->
+        <h2 class="mb-4">Mentor</h2>
+        <div class="row g-4" id="daftar-mentor"></div>
+        <p class="small mt-3 mb-0">Nama mentor adalah data fiktif untuk keperluan proyek.</p>
+      </div>
+    </section>
+
+    <section class="bagian bagian-lembut faq">
+      <div class="container">
+        <!-- ===== F7: FAQ ===== -->
+        <!-- details + summary = buka-tutup bawaan HTML, tidak perlu JavaScript -->
+        <h2 class="mb-4">Pertanyaan yang sering diajukan</h2>
+        <details>
+          <summary>Kelasnya online atau tatap muka?</summary>
+          <p class="mt-2 mb-0">Semua kelas berlangsung online lewat video conference. Tautan kelas dikirim ke email setelah pendaftaran dikonfirmasi.</p>
+        </details>
+        <details>
+          <summary>Apakah pemula tanpa pengalaman boleh ikut?</summary>
+          <p class="mt-2 mb-0">Boleh. Pilih kelas level Pemula, materinya dimulai dari dasar.</p>
+        </details>
+        <details>
+          <summary>Bagaimana cara mendapat diskon?</summary>
+          <p class="mt-2 mb-0">Ada dua diskon yang dijumlahkan: diskon gelombang (Gelombang 1 15%, Gelombang 2 10%) dan diskon rombongan (5% untuk 3 sampai 4 peserta, 10% untuk 5 peserta atau lebih).</p>
+        </details>
+        <details>
+          <summary>Kenapa ada kelas yang tidak bisa dipilih?</summary>
+          <p class="mt-2 mb-0">Kelas tersebut kuotanya sudah penuh. Silakan pilih kelas lain atau tunggu jadwal berikutnya.</p>
+        </details>
+        <details>
+          <summary>Metode pembayaran apa saja yang tersedia?</summary>
+          <p class="mt-2 mb-0">Transfer bank, e-wallet, dan QRIS. Pilih salah satu saat mengisi form pendaftaran.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER: identitas kelompok (wajib) ================= -->
+  <footer class="footer-kdb">
+    <div class="container">
+      <p class="mb-1"><strong>Kelas Digital Bisnis</strong> · Pelatihan online untuk UMKM dan pelajar</p>
+      <p class="mb-0">Dibuat oleh Kelompok 5 · PWD109 Pemrograman Web Dasar · Bisnis Digital, Politeknik Manufaktur Negeri Bangka Belitung · 2026</p>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPT ================= -->
+  <!-- Urutan penting: 1) Bootstrap (navbar HP, carousel, modal), 2) data.js (array data), 3) script.js (function yang memakai data) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/JavaScript/data.js"></script>
+  <script src="assets/JavaScript/Script.js"></script>
+</body>
+</html>
